@@ -1,0 +1,17 @@
+{
+    "name": "MPC Server Dev Container",
+    "dockerComposeFile": ["../docker-compose.yml"],
+    "service": "mcp-server",
+    "workspaceFolder": "/app",
+    "forwardPorts": [8000, 5678],
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python"
+            },
+            "extensions": ["ms-python.python", "ms-toolsai.jupyter"]
+        }
+    },
+    "shutdownAction": "stopCompose",
+    "postCreateCommand": "pip install -e .[dev] && pip install debugpy"
+}
